@@ -1,0 +1,2 @@
+# Real secrets extracted by scripts/package_plugin.sh - never commit these.
+mcp.local.json

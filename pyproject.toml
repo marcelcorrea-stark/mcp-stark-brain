@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-stark-brain"
+version = "0.2.0"
+description = "Local MCP server for the Payments team: RAG over the alexandria docs, Stark Bank API (dev/sandbox), plus GCP (Datastore + Cloud Logging) investigation helpers."
+readme = "README.md"
+# Pinned range: chromadb/fastembed (onnxruntime) do not reliably ship wheels for
+# bleeding-edge interpreters yet. Build/install with Python 3.12 (see README).
+requires-python = ">=3.11,<3.13"
+license = { text = "Proprietary" }
+authors = [{ name = "Stark Bank - Payments" }]
+keywords = ["mcp", "payments", "rag", "gcp", "datastore", "logging"]
+
+dependencies = [
+    "fastmcp>=2.0",
+    "chromadb>=0.5",
+    "fastembed>=0.3",
+    "httpx>=0.27",
+    "starkbank-ecdsa>=2.2",
+    "google-cloud-datastore>=2.19",
+    "google-cloud-logging>=3.9",
+    "google-auth>=2.29",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+mcp-stark-brain = "mcp_stark_brain.server:main"
+
+# Source files live flat under src/ (no extra src/mcp_stark_brain/ nesting).
+# The wheel still ships them as the "mcp_stark_brain" import package so the
+# entry point above and all internal relative imports keep working unchanged.
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.hatch.build.targets.wheel.sources]
+"src" = "mcp_stark_brain"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+# hatchling cannot editable-install a package that is renamed at build time
+# (src -> mcp_stark_brain, see wheel.sources above). Skip installing the
+# project itself on `uv sync`; deps are still installed. Tests/scripts import
+# mcp_stark_brain via devtools/bootstrap.py (see conftest.py) instead.
+[tool.uv]
+package = false

@@ -1,0 +1,18 @@
+{
+  "name": "mcp-stark-brain",
+  "description": "Payments team MCP: alexandria docs RAG, Stark Bank API (dev/sandbox), plus GCP (Datastore + Cloud Logging) investigation tools for Customer Success tickets.",
+  "version": "0.2.0",
+  "author": {
+    "name": "Stark Bank - Payments"
+  },
+  "keywords": [
+    "payments",
+    "mcp",
+    "rag",
+    "api",
+    "gcp",
+    "datastore",
+    "logging"
+  ],
+  "logo": "assets/logo.png"
+}

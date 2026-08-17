@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "stark-brain": {
+      "command": "mcp-stark-brain",
+      "env": {
+        "ALEXANDRIA_GITHUB_PAT": "<your-personal-PAT-fine-grained-or-classic>",
+        "STARKBANK_PRIVATE_KEY_PATH": "<your-personal-PAT-fine-grained-or-classic>",
+        "STARKBANK_PROJECT_ID": "<your-personal-PAT-fine-grained-or-classic>",
+        "STARKBANK_DEV_BASE_URL": "<your-personal-PAT-fine-grained-or-classic>",
+        "STARKBANK_SANDBOX_BASE_URL": "<your-personal-PAT-fine-grained-or-classic>"
+      }
+    }
+  }
+}

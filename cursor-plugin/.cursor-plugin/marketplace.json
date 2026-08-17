@@ -1,0 +1,12 @@
+{
+  "name": "mcp-stark-brain-marketplace",
+  "owner": {
+    "name": "Stark Bank - Payments"
+  },
+  "plugins": [
+    {
+      "name": "mcp-stark-brain",
+      "source": "."
+    }
+  ]
+}
